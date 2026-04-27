@@ -1,0 +1,19 @@
+registration:
+  fixed_phase: inspiration
+  moving_phase: expiration
+  rigid_baseline: center_of_mass_translation
+  affine_baseline: bounding_box_scale_translation
+  deformable_baseline: demons_on_signed_distance_maps
+  working_spacing_mm: [4.0, 4.0, 4.0]
+  demons_iterations: 35
+  demons_smoothing_sigma: 1.2
+metrics:
+  - rigid_dice
+  - affine_dice
+  - deformable_dice
+  - mean_displacement_mm
+  - p95_displacement_mm
+  - max_displacement_mm
+  - mean_jacobian
+  - negative_jacobian_ratio
+  - high_compression_fraction

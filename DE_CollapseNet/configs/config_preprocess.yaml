@@ -1,0 +1,12 @@
+input_series:
+  primary: Bl57_1.0_DET_AB_lung
+  sensitivity_groups:
+    - Bl57_1.5_DET_AB_lung
+    - Bl57_1.0_DET_A_lung
+    - Bl57_1.0_DET_B_lung
+    - Qr40_1.0_DET_AB_mediastinal
+    - Bl57_5.0_DET_AB_lung
+preprocess:
+  hu_clip: [-1000, 600]
+  resample_spacing_mm: [1.0, 1.0, 1.0]
+  lung_crop_margin_mm: 20

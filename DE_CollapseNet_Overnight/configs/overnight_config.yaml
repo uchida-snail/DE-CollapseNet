@@ -1,0 +1,25 @@
+project_name: DE-CollapseNet-Overnight
+standard_series: Bl57_1.0_DET_AB_lung
+direction: insp_to_exp
+image_size: [128, 128, 128]
+batch_size: 1
+epochs: 500
+max_hours: 8
+num_workers: 8
+amp: true
+cache_npz: true
+save_every: 10
+eval_every: 20
+loss_weights:
+  image: 1.0
+  mask_dice: 0.5
+  smoothness: 0.05
+  jacobian: 0.01
+auto_segmentation:
+  lung_lobe: optional_lungmask_totalsegmentator_with_existing_weak_label_fallback
+  vessels: optional_totalsegmentator_with_intensity_candidate_fallback
+  nodules: optional_manual_point_or_missing
+runtime_policy:
+  fail_fast_smoke_test: true
+  continue_without_vessel_or_nodule_labels: true
+  always_write_error_report: true

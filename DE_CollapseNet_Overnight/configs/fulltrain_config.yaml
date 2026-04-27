@@ -1,0 +1,46 @@
+experiment_name: DE-CollapseNet-FullTrain
+standard_series: Bl57_1.0_DET_AB_lung
+direction: insp_to_exp
+model: decollapsenet_mid
+diffeomorphic: true
+image_size: [160, 160, 160]
+channels: [32, 64, 128, 256]
+batch_size: 1
+grad_accum: 2
+epochs: 3000
+max_hours: 0
+learning_rate: 0.0001
+amp: true
+cache_npz: true
+loss:
+  ncc: 1.0
+  lung_dice: 0.5
+  lobe_dice: 0.0
+  smooth: 0.10
+  bending: 0.05
+  jacobian: 0.05
+  inverse: 0.0
+checkpointing:
+  save_every: 25
+  eval_every: 25
+  patience: 300
+  minimum_delta: 0.001
+  best_models:
+    - best_loss.pt
+    - best_val_dice.pt
+    - best_jacobian.pt
+    - best_composite_score.pt
+    - last.pt
+segmentation:
+  lungmask_model: LTRCLobes_R231
+  totalsegmentator_lobes: total_roi_lung_lobes
+  totalsegmentator_vessels: lung_vessels
+  nodule: manual_point_or_monai_candidate
+  use_manual_nodule_fallback: true
+  run_monai_nodule: false
+runtime:
+  stop_if_nan: true
+  export_figures_every: 100
+notes:
+  - Use model-derived artery/vein/airway masks as candidate anatomical priors, not final clinical-grade labels.
+  - Select final checkpoint by composite score, not Dice alone.

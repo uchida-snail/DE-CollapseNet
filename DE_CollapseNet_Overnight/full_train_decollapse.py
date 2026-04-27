@@ -1,0 +1,32 @@
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from src.pipeline import main
+
+
+def add_default(flag: str, values: list[str]) -> None:
+    if flag not in sys.argv:
+        sys.argv.extend([flag, *values])
+
+
+if __name__ == "__main__":
+    add_default("--max_hours", ["0"])
+    add_default("--epochs", ["3000"])
+    add_default("--channels", ["32", "64", "128", "256"])
+    add_default("--image_size", ["160", "160", "160"])
+    add_default("--save_every", ["25"])
+    add_default("--eval_every", ["25"])
+    add_default("--patience", ["300"])
+    add_default("--minimum_delta", ["0.001"])
+    add_default("--loss_ncc", ["1.0"])
+    add_default("--loss_lung_dice", ["0.5"])
+    add_default("--loss_lobe_dice", ["0.0"])
+    add_default("--loss_smooth", ["0.10"])
+    add_default("--loss_bending", ["0.05"])
+    add_default("--loss_jacobian", ["0.05"])
+    add_default("--loss_inverse", ["0.0"])
+    main()

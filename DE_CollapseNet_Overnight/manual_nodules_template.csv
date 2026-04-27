@@ -1,0 +1,3 @@
+patient_id,phase,x,y,z,diameter_mm,lobe,source
+P001,inspiration,123,188,74,8.2,RUL,manual_point
+P001,expiration,120,181,78,8.2,RUL,manual_point

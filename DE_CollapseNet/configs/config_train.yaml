@@ -1,0 +1,20 @@
+model:
+  name: DE-CollapseNet
+  backbone: 3d_cnn_encoder_with_local_transformer_blocks
+  input_channels:
+    baseline: [insp_DET_AB, exp_DET_AB, insp_lung_mask, exp_lung_mask]
+    dual_energy: [insp_DET_A, insp_DET_B, insp_DET_AB, exp_DET_A, exp_DET_B, exp_DET_AB, insp_lung_mask, exp_lung_mask]
+  heads:
+    - segmentation
+    - registration
+    - collapse
+    - anatomical_relation
+training:
+  patch_size: [96, 96, 96]
+  validation: leave_one_out_and_5_fold_cross_validation
+  amp: true
+  num_workers: 8
+  pin_memory: true
+  persistent_workers: true
+loss:
+  total: "lambda1*segmentation + lambda2*similarity + lambda3*smoothness + lambda4*j_fold + lambda5*inverse + lambda6*collapse + lambda7*anatomy"

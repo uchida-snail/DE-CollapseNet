@@ -1,0 +1,14 @@
+project_name: DE-CollapseNet
+standard_input: Bl57_1.0_DET_AB_lung
+spacing_mm: [1.0, 1.0, 1.0]
+registration:
+  working_spacing_mm: [4.0, 4.0, 4.0]
+  demons_iterations: 35
+  demons_smoothing_sigma: 1.2
+outputs:
+  anonymize_figures: true
+  write_nifti_derivatives: true
+  write_png_figures: true
+notes:
+  current_scope: "Baseline weak-label framework for dual-phase CT collapse/deformation characterization."
+  caution: "Does not claim direct intraoperative one-lung ventilation prediction."

@@ -1,0 +1,66 @@
+# Local IDE / OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+__pycache__/
+*.py[cod]
+
+# Patient/source data directories in this workspace.
+# The local raw-data folders are named outside the code namespace and contain spaces.
+/* */
+
+# Raw and derived medical imaging / model artifacts
+*.dcm
+*.DCM
+*.nii
+*.nii.gz
+*.nrrd
+*.mha
+*.mhd
+*.npz
+*.npy
+*.pt
+*.pth
+*.ckpt
+*.stl
+*.ply
+*.obj
+
+# Generated outputs, caches, logs, reports, and experiment artifacts
+outputs/
+series_inventory_quick.csv
+DE_CollapseNet/data/
+DE_CollapseNet/outputs/
+DE_CollapseNet_Overnight/*outputs*/
+DE_CollapseNet_Overnight/*smoke*/
+DE_CollapseNet_Overnight/*test*/
+DE_CollapseNet_Overnight/*unitcheck*/
+DE_CollapseNet_Overnight/*preflight*/
+DE_CollapseNet_Overnight/regional_proxy_outputs/
+DE_CollapseNet_Overnight/full_anatomy_label_bank/
+
+# Keep only the non-patient graphical abstract assets for the public repo.
+DE_CollapseNet_Overnight/publication_figures/*
+!DE_CollapseNet_Overnight/publication_figures/DE-CollapseNet_graphical_abstract.drawio
+!DE_CollapseNet_Overnight/publication_figures/fig1_graphical_abstract.png
+
+# Runtime folders if created under tracked script directories
+cache/
+checkpoints/
+deformation/
+figures/
+logs/
+masks/
+meshes/
+reports/
+tables/
+
+# Environment and credentials
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
